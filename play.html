@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d9d4c6">
+  <meta property="og:title" content="گراند نواكشوط">
+  <meta property="og:description" content="يوم طالب في العاصمة. هل تصل المعهد قبل 08:15؟">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <title>گراند نواكشوط | العب</title>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <header id="hud" hidden>
+    <div class="chips">
+      <div><small>الساعة</small><b><bdi id="clock">07:45</bdi></b></div>
+      <div><small>الجيب</small><b><bdi id="money">500</bdi></b></div>
+      <div><small>الحاضرون</small><b id="online">1</b></div>
+    </div>
+    <div id="goal"></div>
+  </header>
+  <nav id="view">
+    <button id="map">الخريطة</button>
+    <button id="in" aria-label="تقريب">+</button>
+    <button id="out" aria-label="تبعيد">−</button>
+  </nav>
+  <div id="mission" role="status" hidden></div>
+  <canvas id="radar" width="240" height="240" hidden></canvas>
+  <div id="toast" role="status" hidden></div>
+  <section id="sheet" hidden></section>
+  <script type="module" src="/src/game/main.js"></script>
+</body>
+</html>
