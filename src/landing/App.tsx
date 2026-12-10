@@ -3,6 +3,7 @@ import { Play, Compass, Volume2, VolumeX, Settings, Map, Building2, Users, Targe
 import { createStage, SCENES } from './stage'
 import { topRuns, watchRuns } from '../game/net.js'
 import { createAmbience } from './sound'
+import { lang, setLang, LANGS } from '../i18n.js'
 
 const VOTE_URL = import.meta.env.VITE_VOTE_URL as string
 const NAV = [['home', 'الرئيسية'], ['features', 'المميزات'], ['gallery', 'المشاهد'], ['leaderboard', 'الترتيب'], ['vote', 'صوّت لنا']]
@@ -100,6 +101,7 @@ export function App() {
       <nav className="bar glass">
         <a href="#home" className="brand"><Logo /></a>
         <div className="links">{NAV.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</div>
+        <button className="lang" onClick={() => setLang(LANGS[(LANGS.indexOf(lang) + 1) % 3])} aria-label="اللغة">{lang === 'ar' ? 'FR' : lang === 'fr' ? 'EN' : 'ع'}</button>
         <button className="icon" onClick={toggleSound} aria-label="الصوت" aria-pressed={sound}>{sound ? <Volume2 /> : <VolumeX />}</button>
         <button className="icon" onClick={() => setSettings(true)} aria-label="الإعدادات"><Settings /></button>
         <a href="#vote" className="vote-pill">صوّت</a>
@@ -162,6 +164,7 @@ export function App() {
         <div className="modal" onClick={() => setSettings(false)}>
           <div className="panel glass" onClick={(e) => e.stopPropagation()}>
             <header><h3>الإعدادات</h3><button className="icon" onClick={() => setSettings(false)} aria-label="إغلاق"><X /></button></header>
+            <label>اللغة<span className="choose">{LANGS.map((c) => <button key={c} aria-pressed={c === lang} onClick={() => setLang(c)}>{c === 'ar' ? 'العربية' : c === 'fr' ? 'Français' : 'English'}</button>)}</span></label>
             <label>الصوت<input type="checkbox" checked={sound} onChange={toggleSound} /></label>
             <label>حركة الكاميرا<input type="checkbox" checked={motion} onChange={() => { localStorage.setItem('gn-motion', motion ? 'off' : 'on'); setMotion(!motion) }} /></label>
           </div>

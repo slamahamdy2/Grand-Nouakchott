@@ -117,3 +117,8 @@ body.cine #sheet.bare { background: none; box-shadow: none; backdrop-filter: non
 .meter { height: 12px; margin-top: 14px; border-radius: 6px; background: var(--fill); overflow: hidden; }
 .meter i { display: block; height: 100%; width: 70%; border-radius: 6px; transition: width .1s linear; }
 @keyframes buzz { 25% { transform: translateX(-3px) } 75% { transform: translateX(3px) } }
+
+.langs { position: fixed; z-index: 5; left: 10px; top: calc(env(safe-area-inset-top, 0px) + 78px); display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(23,23,23,.55); direction: ltr; }
+.langs button { border: 0; background: none; color: #fff; font: 600 12px Inter, 'IBM Plex Sans Arabic', sans-serif; min-width: 34px; height: 30px; border-radius: 999px; cursor: pointer; }
+.langs button[aria-pressed='true'] { background: #fff; color: #171717; }
+body.cine .langs { display: none; }

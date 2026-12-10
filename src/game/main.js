@@ -1,4 +1,5 @@
 import './style.css'
+import { tr, lang, languageButtons } from '../i18n.js'
 import * as THREE from 'three'
 import * as L from './logic.js'
 import { PLACES, BUS_LANE, SOLIDS, DOORS, createWorld, createBus } from './world.js'
@@ -10,6 +11,7 @@ import { saveRun, topRuns, watchRuns, joinCity } from './net.js'
 
 const $ = (s) => document.querySelector(s)
 const WALK = 6.5
+languageButtons(document.body)
 
 // ننتظر الخط حتى تُرسم اللافتات به
 await Promise.race([document.fonts.load('700 40px "IBM Plex Sans Arabic"', 'نواكشوط'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {})
@@ -382,7 +384,11 @@ async function finishDay() {
   leave(); state = 'end'; $('#hud').hidden = false; me.visible = true; closeSheet(); $('#goal').textContent = 'انتهى يومك'
   const score = L.dayScore({ arrived, gotSeat, wallet, tea: teaPoints, study: focus + revision })
   const { error } = await saveRun({ name: look.name, gender: look.gender, color: look.color, pattern: look.pattern, money: score, arrived: Math.min(arrived, 1440), got_seat: gotSeat, duration: (performance.now() - startedAt) / 1000 })
-  const text = `گراند نواكشوط: وصلت المعهد ${L.formatClock(arrived)} وجمعت ${score} نقطة. هل تتفوق عليّ؟\n${location.origin}`
+  const text = ({
+    ar: `گراند نواكشوط: وصلت المعهد ${L.formatClock(arrived)} وجمعت ${score} نقطة. هل تتفوق عليّ؟`,
+    fr: `Grand Nouakchott : arrivé à ${L.formatClock(arrived)}, ${score} points. Tu fais mieux ?`,
+    en: `Grand Nouakchott: I got in at ${L.formatClock(arrived)} with ${score} points. Can you beat me?`,
+  })[lang] + `\n${location.origin}`
   const p = sheet(`<h3>يومك يا ${esc(look.name)}</h3>
     <p class="figure">${score}<small>نقطة</small></p>
     <ul class="list">
