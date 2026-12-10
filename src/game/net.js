@@ -2,8 +2,8 @@
 import { createClient } from '@supabase/supabase-js'
 import { pickRoom } from './logic.js'
 
-const url = import.meta.env.VITE_SUPABASE_URL
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+const url = (import.meta.env.VITE_SUPABASE_URL || 'https://fweuefpjwlmazdfbgzpa.supabase.co')
+const key = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_eHjWMQkXBf3jRI7e-qlbqg_ipslrgaN') /* مفتاح عام، والحماية من RLS */
 const db = url && key ? createClient(url, key, { realtime: { params: { eventsPerSecond: 8 } } }) : null
 
 export async function saveRun(run) {
