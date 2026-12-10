@@ -11,7 +11,13 @@ import { saveRun, topRuns, watchRuns, joinCity } from './net.js'
 
 const $ = (s) => document.querySelector(s)
 const WALK = 6.5
-languageButtons(document.body)
+// الرجوع إلى الصفحة الرئيسية متاح دائماً، مع تأكيد إن كان اليوم قد بدأ
+const home = document.createElement('a')
+home.href = '/'
+home.className = 'home'
+home.textContent = 'الرئيسية'
+home.onclick = (e) => { if (run && state !== 'end' && !confirm(tr('تخرج الآن ويضيع يومك. متأكد؟'))) e.preventDefault() }
+languageButtons(document.body).prepend(home)
 
 // ننتظر الخط حتى تُرسم اللافتات به
 await Promise.race([document.fonts.load('700 40px "IBM Plex Sans Arabic"', 'نواكشوط'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {})

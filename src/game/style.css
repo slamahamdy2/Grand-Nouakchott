@@ -121,4 +121,6 @@ body.cine #sheet.bare { background: none; box-shadow: none; backdrop-filter: non
 .langs { position: fixed; z-index: 5; left: 10px; top: calc(env(safe-area-inset-top, 0px) + 78px); display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(23,23,23,.55); direction: ltr; }
 .langs button { border: 0; background: none; color: #fff; font: 600 12px Inter, 'IBM Plex Sans Arabic', sans-serif; min-width: 34px; height: 30px; border-radius: 999px; cursor: pointer; }
 .langs button[aria-pressed='true'] { background: #fff; color: #171717; }
-body.cine .langs { display: none; }
+.langs .home { display: flex; align-items: center; height: 30px; padding: 0 12px; margin-right: 4px; border-radius: 999px; background: #c7a46a; color: #171717; font: 700 12px Inter, 'IBM Plex Sans Arabic', sans-serif; text-decoration: none; }
+body.cine .langs button { display: none; }
+body.cine .langs .home { margin-right: 0; }

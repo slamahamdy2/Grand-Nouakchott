@@ -58,6 +58,7 @@ const TEXT = [
   ['صبّ حين يمر المؤشر في الوسط لتصنع رغوة جيدة.', 'Versez quand le curseur passe au centre pour une belle mousse.', 'Pour when the marker is in the middle for good foam.'], ['صبّ', 'Verser', 'Pour'], ['رغوة ممتازة', 'Mousse parfaite', 'Perfect foam'], ['مقبول', 'Correct', 'Not bad'], ['انسكب الأتاي', 'Le thé a débordé', 'You spilled the tea'], ['الأتاي', 'Le thé', 'Tea'],
   ['انتهى يومك', 'Votre journée est finie', 'Your day is over'], ['نقطة', 'points', 'points'], ['الوصول إلى المعهد', 'Arrivée à l’institut', 'Arrival'], ['المقعد', 'Place', 'Seat'], ['الباقي في الجيب', 'Reste en poche', 'Money left'], ['الدراسة والمراجعة', 'Études et révision', 'Study'],
   ['لم تُحفظ النتيجة. تحقق من الاتصال.', 'Résultat non enregistré. Vérifiez la connexion.', 'Score not saved. Check your connection.'], ['تحدَّ أصدقاءك', 'Défiez vos amis', 'Challenge your friends'], ['يوم جديد', 'Nouvelle journée', 'New day'], ['لا توجد نتائج بعد. كن الأول.', 'Aucun résultat. Soyez le premier.', 'No results yet. Be the first.'], ['رجوع', 'Retour', 'Back'],
+  ['تخرج الآن ويضيع يومك. متأكد؟', 'Quitter maintenant fait perdre votre journée. Continuer ?', 'Leaving now loses your day. Are you sure?'],
   ['الساعة', 'Heure', 'Time'], ['الجيب', 'Poche', 'Wallet'], ['الحاضرون', 'En ligne', 'Online'], ['الخريطة', 'Carte', 'Map'], ['تقريب', 'Zoom avant', 'Zoom in'], ['تبعيد', 'Zoom arrière', 'Zoom out'],
 ]
 
