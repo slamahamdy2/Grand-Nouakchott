@@ -151,3 +151,52 @@ export function sign(title, subtitle, { bg = '#ffffff', fg = '#1d1d1f', accent =
     if (subtitle) { g.fillStyle = accent; g.font = '600 32px "IBM Plex Sans Arabic", system-ui, sans-serif'; g.fillText(subtitle, 256, 118, 490) }
   })
 }
+
+// لافتات بألوان أصحابها، مرسومة من جديد حسب صور المحلات في نواكشوط
+export function brand(kind) {
+  const wide = kind === 'etak' || kind === 'big' || kind === 'hotel'
+  const W = wide ? 1024 : 512, H = wide ? 256 : 192
+  return canvasTex(W, H, (g) => {
+    const text = (s, x, y, size, color, font = 'IBM Plex Sans Arabic', max = W - 20) => {
+      g.fillStyle = color; g.font = `700 ${size}px "${font}", system-ui, sans-serif`
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y, max)
+    }
+    g.fillStyle = kind === 'big' ? '#232d55' : '#ffffff'; g.fillRect(0, 0, W, H)
+    if (kind === 'bankily') {
+      g.strokeStyle = '#f5b014'; g.lineWidth = 9; g.strokeRect(34, 30, 70, 124)
+      text('BPM', 69, 92, 28, '#1c6f7e', 'Inter')
+      text('Bankily', 312, 50, 66, '#10798c', 'Inter')
+      text('بنكيلي', 312, 117, 70, '#f5b014')
+      text('PAR BPM', 380, 172, 20, '#6b6b6b', 'Inter')
+    } else if (kind === 'sedad') {
+      g.strokeStyle = '#12803f'; g.lineWidth = 20; g.beginPath()
+      for (let i = 0; i <= 6; i++) { const a = (i * Math.PI) / 3 - Math.PI / 2, x = 82 + 62 * Math.cos(a), y = 96 + 62 * Math.sin(a); i ? g.lineTo(x, y) : g.moveTo(x, y) }
+      g.stroke(); text('BMI', 82, 98, 30, '#12803f', 'Inter')
+      text('بنك السداد', 326, 62, 62, '#12803f', undefined, 320)
+      text('SEDAD BANK', 326, 126, 40, '#1d1d1f', 'Inter', 320)
+      text('By BMI', 420, 168, 24, '#555555', 'Inter')
+    } else if (kind === 'masrvi') {
+      g.fillStyle = '#15cf9e'; g.beginPath(); g.arc(96, 96, 78, 0, Math.PI * 2); g.fill()
+      g.strokeStyle = '#13235a'; g.lineWidth = 15; g.lineCap = g.lineJoin = 'round'; g.beginPath()
+      g.moveTo(140, 78); g.lineTo(120, 52); g.quadraticCurveTo(76, 72, 105, 100); g.quadraticCurveTo(140, 130, 58, 134); g.stroke()
+      g.fillStyle = '#13235a'; for (const y of [76, 102]) { g.beginPath(); g.arc(66, y, 8, 0, Math.PI * 2); g.fill() }
+      text('Masrvi', 342, 68, 74, '#13235a', 'Inter', 310)
+      text('مصرفي', 342, 138, 62, '#0f9c78')
+    } else if (kind === 'etak') {
+      text('ETAK', 230, 92, 150, '#d2232a', 'Inter', 420)
+      text('أتاك الخير', 730, 66, 82, '#1f7a43')
+      text('EL KHEIR', 730, 138, 64, '#1f7a43', 'Inter')
+      g.fillStyle = '#1f7a43'; g.fillRect(40, 196, 220, 14); g.fillRect(764, 196, 220, 14)
+      text('SuperMarché', 512, 204, 64, '#24562f', 'Inter', 480)
+    } else if (kind === 'big') {
+      text('BIGMARKET', 262, 128, 90, '#ffffff', 'Inter', 480)
+      g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(556, 128, 62, 48, 0, 0, Math.PI * 2); g.fill()
+      text('TTM', 556, 130, 34, '#232d55', 'Inter')
+      text('بيگ ماركت', 825, 126, 96, '#ffffff', undefined, 350)
+    } else {
+      text('HOTEL', 270, 100, 120, '#1f2f5a', 'Inter')
+      text('★★★★', 270, 200, 56, '#1f2f5a', 'Inter')
+      text('فـنـدق', 760, 128, 130, '#b98a22')
+    }
+  })
+}

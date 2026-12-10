@@ -1,6 +1,7 @@
 // أحياء المدينة وحياتها: مدارس، بنوك، بقالات، مجمعات، باعة، مارة، سيارات وعربات
 import * as THREE from 'three'
 import { box, cyl, mesh, flat, wall, board, house, solid, door, bake } from './kit.js'
+import { brand } from './textures.js'
 import { createPerson, createChild, stepTowards, MAN_COLORS, WOMAN_COLORS } from './people.js'
 
 let seed = 11
@@ -15,11 +16,17 @@ function school(scene, x, z, name, color) {
   for (const sx of [-3.4, -2.2, 2.2, 3.4]) box(g, 0.7, 0.8, 0.06, flat('#2b3844', { roughness: 0.25 }), sx, 1.4, 2.53)
 }
 
-function bank(scene, x, z, name, color) {
+// لوحة بصورة مرسومة
+function plate(g, kind, w, h, x, y, z) {
+  const p = mesh(g, new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: brand(kind), toneMapped: false }), x, y, z)
+  p.castShadow = false
+}
+
+function bank(scene, x, z, kind, color) {
   const g = new THREE.Group()
   box(g, 4.6, 3.4, 4, wall('#f1eee8'), 0, 1.7, 0)
   box(g, 4.8, 0.9, 4.2, color, 0, 3.45, 0)
-  board(g, name, 'تحويل وسحب', 3.4, 0, 2.75, 2.13, { accent: color })
+  plate(g, kind, 3.4, 1.28, 0, 2.7, 2.13)
   door(g, x - 0.9, z + 2, -0.9, 2.02, 1, 2.1, '#2b3844')
   box(g, 1.5, 1.5, 0.06, flat('#31566b', { metalness: 0.6, roughness: 0.15 }), 1.1, 1.25, 2.04)
   box(g, 0.55, 0.8, 0.14, color, 2.05, 1.2, 2.06) // صراف آلي
@@ -54,6 +61,79 @@ function mall(scene, x, z, name, color) {
   solid(x, z, 15, 6)
 }
 
+// أتاك الخير: جدران بيضاء وطنف أحمر بأعمدة ولوحة فوق السطح
+function etak(scene, x, z) {
+  const g = new THREE.Group()
+  const red = '#a8332c'
+  box(g, 15, 4.6, 6, wall('#eae5da'), 0, 2.3, 0)
+  box(g, 15.4, 1.05, 6.4, red, 0, 4.7, 0)
+  box(g, 15.5, 0.22, 6.5, '#8c8a72', 0, 4.72, 0)
+  for (let i = -5; i <= 5; i++) box(g, 0.28, 1.35, 0.16, red, i * 1.45, 4.55, 3.22)
+  for (const sx of [-5.6, -3.4, 3.4, 5.6]) { box(g, 1.3, 2.3, 0.06, flat('#4d6b52', { roughness: 0.3 }), sx, 1.45, 3.04); box(g, 0.85, 0.35, 0.3, '#cfd2d3', sx, 3.3, 3.15) }
+  box(g, 3.2, 0.2, 1, '#d9d4c8', 0, 3.05, 3.4)
+  door(g, x, z + 3, 0, 3.02, 2.4, 2.7, '#2b3844')
+  board(g, 'أتاك الخير', 'Etak El Kheir', 2.8, -3.6, 3.62, 3.06, { accent: red })
+  for (const sx of [-3, 3]) box(g, 0.14, 1.2, 0.14, '#8a8d90', sx, 5.7, 2.6)
+  box(g, 7.2, 1.9, 0.1, '#d9d9d4', 0, 6.9, 2.6)
+  plate(g, 'etak', 7, 1.75, 0, 6.9, 2.67)
+  g.position.set(x, 0, z)
+  scene.add(g)
+  solid(x, z, 15, 6)
+}
+
+// بيگ ماركت: مبنى رمادي بشريط كحلي ومشربية داكنة وبناء مستمر فوقه
+function bigMarket(scene, x, z) {
+  const g = new THREE.Group()
+  const navy = '#232d55'
+  box(g, 15, 6.6, 6, wall('#b9bbc0'), 0, 3.3, 0)
+  box(g, 12.4, 2.3, 0.08, flat('#3c3f45', { roughness: 0.7 }), 0.8, 4, 3.04)
+  for (let i = 0; i < 40; i++) box(g, 0.05, 2.3, 0.05, '#6b6f77', -5.2 + i * 0.31, 4, 3.1)
+  box(g, 9, 1.35, 0.14, navy, 0, 5.9, 3.06)
+  plate(g, 'big', 8.8, 1.3, 0, 5.9, 3.15)
+  for (const y of [2.72, 2.92]) box(g, 15.05, 0.08, 6.05, navy, 0, y, 0)
+  for (const sx of [-5, 5]) { box(g, 3, 1.9, 0.1, '#2743a8', sx, 1.25, 3.05); box(g, 2.2, 1, 0.04, '#bfe0c8', sx, 1.35, 3.12) }
+  door(g, x, z + 3, 0, 3.02, 2.4, 2.5, '#3a6379')
+  for (const sx of [-6, -3, 0, 3, 6]) { box(g, 0.3, 1.5, 0.3, '#9b968c', sx, 7.35, 0); for (const dx of [-0.08, 0.08]) cyl(g, 0.015, 0.015, 0.8, '#6a3b2a', sx + dx, 8.4, 0, 5) }
+  box(g, 12.3, 0.18, 0.3, '#9b968c', 0, 8.05, 0)
+  g.position.set(x, 0, z)
+  scene.add(g)
+  solid(x, z, 15, 6)
+}
+
+// الفندق: رواق بأقواس صفراء وطوابق وردية وقاعة زجاجية خضراء في الأعلى
+function hotel(scene, x, z) {
+  const g = new THREE.Group()
+  const pink = wall('#e8b48f'), yellow = wall('#e3b552'), trim = '#c8794f', glass = flat('#4a6a68', { metalness: 0.5, roughness: 0.2 })
+  box(g, 20, 3, 5, yellow, 0, 1.5, -0.8)
+  box(g, 20, 5, 6.2, pink, 0, 5.5, -0.2)
+  for (const y of [3.05, 8.1]) box(g, 20.4, 0.28, 6.6, trim, 0, y, -0.2)
+  for (let i = 0; i <= 10; i++) {
+    const sx = -10 + i * 2
+    cyl(g, 0.17, 0.2, 2.9, '#d99a62', sx, 1.45, 2.65, 12)
+    box(g, 0.55, 0.22, 0.4, trim, sx, 2.8, 2.65)
+    box(g, 0.22, 4.9, 0.08, '#d98f6a', sx, 5.55, 2.93)
+  }
+  for (let i = 0; i < 10; i++) {
+    const sx = -9 + i * 2
+    box(g, 1.3, 1.5, 0.05, glass, sx, 1.45, 1.72)
+    for (const y of [4.4, 6.5]) {
+      if (i % 3 === 1) { box(g, 1.6, 1.5, 0.05, '#6e4a3c', sx, y, 2.92); box(g, 1.7, 0.55, 0.12, '#e9e2d6', sx, y - 0.55, 3.05) }
+      else box(g, 0.75, 0.85, 0.06, glass, sx, y, 2.93)
+    }
+  }
+  box(g, 8, 2.1, 4, pink, 4, 9.2, -0.2)
+  cyl(g, 3.3, 3.3, 1.5, flat('#2f8f63', { metalness: 0.4, roughness: 0.25 }), 4, 9.1, 0.2, 28).scale.z = 0.62
+  for (let a = -6; a <= 6; a++) box(g, 0.07, 1.55, 0.07, '#e9e2d6', 4 + 3.32 * Math.sin(a * 0.2), 9.1, 0.2 + 2.06 * Math.cos(a * 0.2))
+  box(g, 6.2, 1.6, 0.1, '#d9d9d4', 3, 11.2, 0.4)
+  plate(g, 'hotel', 6, 1.5, 3, 11.2, 0.47)
+  box(g, 2.6, 0.5, 1.2, '#e9e2d6', -1, 3, 3.2)
+  door(g, x - 1, z + 1.7, -1, 1.72, 1.8, 2.4, '#2b3844')
+  g.position.set(x, 0, z)
+  scene.add(g)
+  solid(x, z - 0.8, 20, 5)
+  for (let i = 0; i <= 10; i++) solid(x - 10 + i * 2, z + 2.65, 0.4)
+}
+
 function construction(scene, x, z) {
   const g = new THREE.Group()
   const block = '#a9a49a'
@@ -77,15 +157,16 @@ function districts(scene) {
   school(scene, -36, 28, 'مدارس زمزم', '#2f9158')
   school(scene, 36, 28, 'مدارس الخيار', '#2f6fd0')
   school(scene, 49, 28, 'مدارس الضياء', '#58b4d9')
-  bank(scene, -25, 28, 'بنكيلي', '#c8102e')
-  bank(scene, 18, 28, 'السداد', '#0f7a4f')
-  bank(scene, -45, 1, 'مصرفي', '#6b2d8b')
+  bank(scene, -25, 28, 'bankily', '#10798c')
+  bank(scene, 18, 28, 'sedad', '#12803f')
+  bank(scene, -45, 1, 'masrvi', '#13235a')
   bank(scene, 45, 1, 'كليك', '#e8780c')
   for (const [x, z] of [[-9, 28], [8, 28], [26, 28], [-31, 2], [31, 19], [-40, 15]]) grocery(scene, x, z)
   mall(scene, -42, 41, 'موريسنتر', '#1b4f8f')
-  mall(scene, -22, 41, 'أتاك الخير', '#2f8f46')
+  etak(scene, -22, 41)
   mall(scene, 18, 41, 'مجمع البيت', '#a1343c')
-  mall(scene, 39, 41, 'Big Market', '#e8780c')
+  bigMarket(scene, 39, 41)
+  hotel(scene, -2, 41)
   for (const [x, z] of [[-47, -12], [41, -4], [48, 17], [-51, 14]]) construction(scene, x, z)
   for (let z = -18; z <= 46; z += 8) for (const x of [-60, 60]) house(scene, x, z, 5, 3, 4.5, pick(['#e6d3b0', '#d9b98e', '#efe6d3', '#c9a183']), { floors: rnd() > 0.7 ? 2 : 1 })
 }
