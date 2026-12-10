@@ -84,8 +84,8 @@ export async function createStage(canvas: HTMLCanvasElement) {
     if (room) { pos.copy(room.pos); look.copy(room.look); world.camera.fov = narrow ? 58 : 44 }
     else if (current) { pos.set(...(current.view[0] as [number, number, number])); look.set(...(current.view[1] as [number, number, number])); world.camera.fov = narrow ? 55 : 40 }
     else {
-      pos.set(7.6 + Math.sin(t * 0.12) * 0.5 * sway, 2.45, 14.6 + Math.cos(t * 0.09) * 0.4 * sway)
-      look.set(narrow ? 6.2 : 2.2, 1.9, -6); world.camera.fov = narrow ? 52 : 40
+      pos.set((narrow ? 7.6 : 7.3) + Math.sin(t * 0.12) * 0.5 * sway, 2.45, 14.6 + Math.cos(t * 0.09) * 0.4 * sway)
+      look.set(narrow ? 6.2 : 8, 1.9, -6); world.camera.fov = narrow ? 52 : 40
     }
     pos.x += pointer.x * 0.7 * sway; pos.y -= pointer.y * 0.35 * sway
     const k = jump ? 1 : 1 - Math.exp(-3 * dt)

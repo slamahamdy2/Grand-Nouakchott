@@ -85,3 +85,4 @@ h1 span { display: block; font-size: .62em; }
   .caption p { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (min-width: 761px) { .title { max-width: 52vw; } h1 { font-size: clamp(48px, 7.6vw, 112px); } .tagline.latin { font-size: 13px; } }
